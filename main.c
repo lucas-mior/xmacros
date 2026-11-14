@@ -53,37 +53,37 @@
 #define ENUM_NAME WeekDay
 #define ENUM_PREFIX_ WEEK_DAY_
 #define ENUM_BITFLAGS 0
-#define ENUM_FIELDS   \
-    XX(WEEK_DAY_SUNDAY, 0)      \
-    XX(WEEK_DAY_MONDAY)         \
-    XX(WEEK_DAY_TUESDAY, 10)    \
-    XX(WEEK_DAY_WEDNESDAY)      \
-    XX(WEEK_DAY_THURSDAY)       \
-    XX(WEEK_DAY_FRIDAY, 5)      \
+#define ENUM_FIELDS                                              \
+    XX(WEEK_DAY_SUNDAY, 0)                                       \
+    XX(WEEK_DAY_MONDAY)                                          \
+    XX(WEEK_DAY_TUESDAY, 10)                                     \
+    XX(WEEK_DAY_WEDNESDAY)                                       \
+    XX(WEEK_DAY_THURSDAY)                                        \
+    XX(WEEK_DAY_FRIDAY, 5)                                       \
     XX(WEEK_DAY_SATURDAY, 20)
 #include "xenums.c"
 
 #define ENUM_NAME PowerOfTwo
 #define ENUM_PREFIX_ POWER_OF2_
 #define ENUM_BITFLAGS 1
-#define ENUM_FIELDS \
-    XX(POWER_OF2_ONE)          \
-    XX(POWER_OF2_TWO)          \
-    XX(POWER_OF2_FOUR)         \
-    XX(POWER_OF2_EIGHT)        \
-    XX(POWER_OF2_SIXTEEN)      \
-    XX(POWER_OF2_THIRTY2)      \
+#define ENUM_FIELDS                                              \
+    XX(POWER_OF2_ONE)                                            \
+    XX(POWER_OF2_TWO)                                            \
+    XX(POWER_OF2_FOUR)                                           \
+    XX(POWER_OF2_EIGHT)                                          \
+    XX(POWER_OF2_SIXTEEN)                                        \
+    XX(POWER_OF2_THIRTY2)                                        \
     XX(POWER_OF2_SIXTY4)
 #include "xenums.c"
 
 #define ENUM_NAME Flags
 #define ENUM_PREFIX_ FLAG_
 #define ENUM_BITFLAGS 1
-#define ENUM_FIELDS \
-    XX(FLAG_READ) \
-    XX(FLAG_WRITE) \
-    XX(FLAG_EXEC) \
-    XX(FLAG_READ_WRITE, FLAG_READ|FLAG_WRITE) \
+#define ENUM_FIELDS                                                            \
+    XX(FLAG_READ)                                                              \
+    XX(FLAG_WRITE)                                                             \
+    XX(FLAG_EXEC)                                                              \
+    XX(FLAG_READ_WRITE, FLAG_READ|FLAG_WRITE)                                  \
     XX(FLAG_READ_EXEC)
 #include "xenums.c"
 
