@@ -21,15 +21,15 @@ dispatch_print(void *pointer,
     }
 
 #undef STRUCT
-#define STRUCT(TYPE) \
-    if (strequal(type_name, #TYPE)) { \
-        CAT(TYPE, _print)((TYPE *)pointer, field_name, nested); \
-        return; \
-    } \
-    if (strequal(type_name, #TYPE " *")) { \
-        TYPE **ptr = (TYPE **)pointer; \
-        CAT(TYPE, _print)(*ptr, field_name, nested); \
-        return; \
+#define STRUCT(TYPE)                                                 \
+    if (strequal(type_name, #TYPE)) {                                \
+        CAT(TYPE, _print)((TYPE *)pointer, field_name, nested);      \
+        return;                                                      \
+    }                                                                \
+    if (strequal(type_name, #TYPE " *")) {                           \
+        TYPE **ptr = (TYPE **)pointer;                               \
+        CAT(TYPE, _print)(*ptr, field_name, nested);                 \
+        return;                                                      \
     }
 
     EXPAND_STRUCTS
@@ -41,11 +41,11 @@ dispatch_print(void *pointer,
 
 #define STRUCT(TYPE) TYPE *: CAT(TYPE, _print)((TYPE *)_v, _n, 0),
 
-#define STRUCT_PRINT(VAR) do { \
-    void *_v = (VAR); \
-    char *_n = #VAR; \
-    _Generic((VAR), \
-        EXPAND_STRUCTS \
-        default: (void)0 \
-    ); \
+#define STRUCT_PRINT(VAR) do {                                       \
+    void *_v = (VAR);                                                \
+    char *_n = #VAR;                                                 \
+    _Generic((VAR),                                                  \
+        EXPAND_STRUCTS                                               \
+        default: (void)0                                             \
+    );                                                               \
 } while (0)
