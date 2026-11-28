@@ -53,14 +53,14 @@
 #define ENUM_NAME WeekDay
 #define ENUM_PREFIX_ WEEK_DAY_
 #define ENUM_BITFLAGS 0
-#define ENUM_FIELDS                                              \
-    XX(WEEK_DAY_SUNDAY, 0)                                       \
-    XX(WEEK_DAY_MONDAY)                                          \
-    XX(WEEK_DAY_TUESDAY, 10)                                     \
-    XX(WEEK_DAY_WEDNESDAY)                                       \
-    XX(WEEK_DAY_THURSDAY)                                        \
-    XX(WEEK_DAY_FRIDAY, 5)                                       \
-    XX(WEEK_DAY_SATURDAY, 20)
+#define ENUM_FIELDS                                             \
+    XX(WEEK_DAY_SUNDAY)                                         \
+    XX(WEEK_DAY_MONDAY)                                         \
+    XX(WEEK_DAY_TUESDAY)                                        \
+    XX(WEEK_DAY_WEDNESDAY)                                      \
+    XX(WEEK_DAY_THURSDAY)                                       \
+    XX(WEEK_DAY_FRIDAY)                                         \
+    XX(WEEK_DAY_SATURDAY)
 #include "xenums.c"
 
 #define ENUM_NAME PowerOfTwo
@@ -102,6 +102,11 @@ main(void) {
     {
         char *str_ptr;
 
+        ASSERT_EQ(WEEK_DAY_SUNDAY, 1);
+        ASSERT_EQ(WEEK_DAY_SATURDAY, 7);
+        ASSERT_EQ(WEEK_DAY_COUNT, 8);
+        ASSERT_EQ(WEEK_DAY_alias(WEEK_DAY_TUESDAY), "WEEK_DAY_TUESDAY");
+        ASSERT_EQ(WEEK_DAY_parse(SL("tuesday")), WEEK_DAY_TUESDAY);
         ASSERT_EQ(WEEK_DAY_str(WEEK_DAY_SUNDAY), "WEEK_DAY_SUNDAY");
         ASSERT_EQ(WEEK_DAY_str(WEEK_DAY_MONDAY), "WEEK_DAY_MONDAY");
         ASSERT_EQ(WEEK_DAY_str(WEEK_DAY_SATURDAY), "WEEK_DAY_SATURDAY");
