@@ -9,12 +9,10 @@
 #endif
 #endif
 
-static void print_primitive(void *pointer, enum Type type);
+static void print_primitive(void *, enum Type);
 
 static void
-dispatch_print(void *pointer,
-               enum Type type, char *type_name,
-               char *field_name, int32 nested) {
+dispatch_print(void *, enum Type, char *type_name, char *field_name, int32) {
     if (type != TYPE_OTHER) {
         print_primitive(pointer, type);
         return;
