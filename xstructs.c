@@ -36,8 +36,7 @@ print_buffer(uchar *buffer, int64 size) {
 }
 
 static void
-dispatch_print(void *pointer, enum Type type, char *type_name,
-               char *name, int32 nested);
+dispatch_print(void *, enum Type, char *type_name, char *name, int32);
 
 static void
 print_primitive(void *pointer, enum Type type) {
