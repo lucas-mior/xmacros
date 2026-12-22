@@ -173,6 +173,7 @@ main(void) {
         if ((n_buf = malloc2(NumberStruct_fmt.packed_size)) == NULL) {
             return EXIT_FAILURE;
         }
+
         NumberStruct_pack(&original_num, n_buf);
         NumberStruct_unpack(n_buf, &restored_num);
 
@@ -188,6 +189,7 @@ main(void) {
             free2(n_buf, NumberStruct_fmt.packed_size);
             return EXIT_FAILURE;
         }
+
         SmallStruct_pack(&original_small, s_buf);
 
         SmallStruct_unpack(s_buf, &restored_small);
