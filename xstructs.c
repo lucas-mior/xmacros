@@ -184,6 +184,7 @@ CAT(STRUCT_NAME, _print)(STRUCT_NAME *structure, char *name, int32 nested) {
         fmt_printf("NULL\n");
         return;
     }
+
     if (nested == 0) {
         fmt_printf(GREEN(QUOTE(STRUCT_NAME))" %s = ", name);
     }
