@@ -300,7 +300,7 @@ int main(void) {
 
     buffer = xmalloc(ExampleStruct_fmt.packed_size, 0);
     packed_size = ExampleStruct_pack(&original, buffer);
-    ASSERT(packed_size == ExampleStruct_fmt.packed_size);
+    ASSERT_EQ(packed_size, ExampleStruct_fmt.packed_size);
 
     ExampleStruct_unpack(buffer, &restored);
     print_buffer(buffer, ExampleStruct_fmt.packed_size);
