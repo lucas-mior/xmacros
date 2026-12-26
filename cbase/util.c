@@ -203,7 +203,7 @@ cbase_memmem_fallback(void *haystack, size_t haystack_len,
     uchar *end;
     uchar *limit;
 
-    if (needle_len == 0) {
+    if (needle_len <= 0) {
         return haystack;
     }
     if ((haystack == NULL) || (needle == NULL)) {
@@ -1294,6 +1294,7 @@ main(int argc, char **argv) {
         char *dup = xmemdup(src, 12);
         ASSERT_EQ(src, dup);
         ASSERT_NE((void *)src, (void *)dup);
+
         free2(dup, 12);
     }
 

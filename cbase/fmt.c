@@ -140,8 +140,6 @@ static int32
 fmt_reject_star_positional(char *cursor) {
     char *scan;
 
-    ASSERT(cursor != NULL);
-
     if (!is_digit(*cursor)) {
         return 0;
     }
@@ -839,7 +837,7 @@ fmt_integer_prefix(FormatSpec *spec, FormatIntegerValue value,
         return 0;
     }
     if (spec->conversion == 'o') {
-        if (value.magnitude == 0 && digit_len == 0) {
+        if (value.magnitude == 0 && digit_len <= 0) {
             prefix[0] = '0';
             return 1;
         }
@@ -1719,7 +1717,7 @@ fmt_decode_binary64_ldouble(ldouble value, FormatBinaryFloat *parts) {
     bool negative;
 
     ASSERT(parts != NULL);
-    ASSERT(SIZEOF(ldouble) == SIZEOF(double));
+    ASSERT_EQ(SIZEOF(ldouble), SIZEOF(double));
 
     memcpy64(&bits, &value, SIZEOF(bits));
     negative = (bits >> 63) != 0;
@@ -1846,9 +1844,9 @@ fmt_decode_binary128_ldouble(ldouble value, FormatBinaryFloat *parts) {
         int32 status;
         int32 fraction_bits = FMT_LDOUBLE_BINARY128_FRACTION_BITS;
 
-        if ((status = fmt_binary_float_set_significand_bit(parts,
-                                                           fraction_bits))
-                < 0) {
+        if ((status =
+                fmt_binary_float_set_significand_bit(parts,
+                                                     fraction_bits)) < 0) {
             return status;
         }
 
@@ -1863,6 +1861,7 @@ fmt_decode_binary128_ldouble(ldouble value, FormatBinaryFloat *parts) {
     parts->precision_bits = LDBL_MANT_DIG;
     parts->negative = negative;
     parts->zero = false;
+
     return 0;
 }
 #endif
@@ -2482,7 +2481,7 @@ fmt_ldouble_exp_exponent_small(FormatBinaryFloat *parts,
     ASSERT(value > 0.0L && value < 1.0L);
 
     estimate_float = floorl(log10l(value));
-    if (estimate_float < INT32_MIN || estimate_float > INT32_MAX) {
+    if (!BETWEEN(estimate_float, INT32_MIN, INT32_MAX)) {
         return -EOVERFLOW;
     }
 
@@ -3836,7 +3835,7 @@ fmt_estimate_spec(FormatSpec *spec, FormatArgs *fmt_args, int64 *estimate) {
         return 0;
     }
 
-    ASSERT(spec->conversion == '%');
+    ASSERT_EQ(spec->conversion, '%');
     *estimate = 1;
     return 0;
 }
@@ -4862,7 +4861,7 @@ fmt_strftime_l(char *buffer, int64 capacity, char *format,
         }
         return 0;
     }
-    if ((capacity < 0) || (capacity > INT32_MAX)) {
+    if (!BETWEEN(capacity, 0, INT32_MAX)) {
         return 0;
     }
     if ((capacity > 0) && (buffer == NULL)) {
@@ -5074,7 +5073,7 @@ test_fmt_parser_valid_specs(void) {
 
     spec = fmt_test_parse_one("%%");
     ASSERT_EQ(spec.conversion, '%');
-    ASSERT(spec.flags == 0);
+    ASSERT_EQ(spec.flags, 0);
     ASSERT(spec.length == FMT_LENGTH_NONE);
 
     spec = fmt_test_parse_one("%08.3d");
@@ -5677,8 +5676,8 @@ test_fmt_ldouble_parts(ldouble value, bool negative,
     FormatBinaryFloat parts;
 
     ASSERT(!fmt_decompose_ldouble(value, &parts));
-    ASSERT(parts.negative == negative);
-    ASSERT(parts.zero == (bit_len == 0));
+    ASSERT_EQ(parts.negative, negative);
+    ASSERT(parts.zero == (bit_len <= 0));
     ASSERT_EQ(parts.precision_bits, LDBL_MANT_DIG);
     ASSERT_EQ(fmt_binary_float_significand_bit_len(&parts), bit_len);
     ASSERT_EQ(parts.binary_exponent, binary_exponent);
@@ -6502,6 +6501,7 @@ main(void) {
         STR_APPEND(&builder, " y=");
         str_float64_fixed(&builder, 1.25, 2);
         ASSERT_EQ(builder.data, "x=1E-1 y=1.25");
+
         str_free(&builder);
     }
 

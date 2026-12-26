@@ -383,12 +383,12 @@ is_xdigit(int32 c) {
 
 INLINE bool32
 is_print(int32 c) {
-    return (c >= 0x20) && (c <= 0x7e);
+    return BETWEEN(c, 0x20, 0x7e);
 }
 
 INLINE bool32
 is_graph(int32 c) {
-    return (c >= 0x21) && (c <= 0x7e);
+    return BETWEEN(c, 0x21, 0x7e);
 }
 
 INLINE bool32
@@ -596,7 +596,7 @@ strequal2(char *a, int32 a_len, char *b, int32 b_len) {
     if (a_len != b_len) {
         return false;
     }
-    if (a_len == 0) {
+    if (a_len <= 0) {
         return true;
     }
 
@@ -1031,6 +1031,8 @@ void generic_array_set_count(void *, int32);
     ARRAY_INIT((ARRAY), (COUNT));                                \
     ARRAY_SET_COUNT((ARRAY), (COUNT));                           \
 } while (0)
+#define ARRAY_ZERO(ARRAY)                                        \
+    memset64((ARRAY), 0, ARRAY_LEN(ARRAY)*SIZEOF(*(ARRAY)))
 #define ARRAY_CLEAR(ARRAY) do {                                  \
     if (ARRAY) {                                                 \
         ARRAY_HEADER(ARRAY)->count = 0;                          \
