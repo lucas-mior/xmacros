@@ -3,12 +3,12 @@
 
 #include "platform_detection.h"
 
-#if !defined(DEBUGGING)
-#define DEBUGGING 0
-#endif
-
 #if !defined(TESTING)
 #define TESTING 0
+#endif
+
+#if !defined(DEBUGGING)
+#define DEBUGGING TESTING
 #endif
 
 #define DIAGNOSTIC_PRAGMA2(X) _Pragma(#X)
@@ -246,6 +246,9 @@
   #endif
   #if __has_warning("-Wimplicit-void-ptr-cast")
     IGNORE("-Wimplicit-void-ptr-cast")
+  #endif
+  #if __has_warning("-Wlifetime-safety-suggestions")
+    IGNORE("-Wlifetime-safety-suggestions")
   #endif
   #if __has_warning("-Wnrvo")
     IGNORE("-Wnrvo")

@@ -4,12 +4,12 @@
 #if !defined(CBASE_H)
 #define CBASE_H
 
-#if !defined(DEBUGGING)
-#define DEBUGGING 0
-#endif
-
 #if !defined(TESTING)
 #define TESTING 0
+#endif
+
+#if !defined(DEBUGGING)
+#define DEBUGGING TESTING
 #endif
 
 #if !defined(ERROR_NOTIFY)
@@ -52,7 +52,11 @@ uint64 rapidhash(void *, int64);
 int64 ceil64(double);
 int64 floor64(double);
 int64 round64(double);
+int32 ceil32(double);
+int32 floor32(double);
+int32 round32(double);
 int32 compare_double(void *left, void *right);
+double pow_int(double, int32);
 
 int fdtruncate64(int32, int64);
 
@@ -1132,6 +1136,7 @@ void throw_away_function();
 #include "strtonum.c"
 #include "numtostr.c"
 #include "string.c"
+#include "strflex.c"
 #include "time.c"
 #include "fs.c"
 #include "ryu.c"
